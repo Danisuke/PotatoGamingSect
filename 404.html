@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · Jalur Terputus | Potato Gaming Sect</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cinzel, Ma Shan Zheng, Noto Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0d0c0b',
+                        'ink-light': '#1c1a17',
+                        crimson: '#6b1212',
+                        'crimson-dark': '#3d0909',
+                        gold: '#d4af37',
+                        'gold-light': '#f3e5ab',
+                        parchment: '#e6dcc8',
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        heading: ['Cinzel', 'serif'],
+                        calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+                        body: ['"Noto Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang tinta hitam & cahaya merah/emas samar */
+        body {
+            background-color: #0d0c0b;
+            color: #e6dcc8;
+            background-image:
+                radial-gradient(circle at 50% 24%, rgba(107, 18, 18, 0.34) 0%, transparent 58%),
+                radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 52%);
+            overflow-x: hidden;
+        }
+
+        /* Bingkai perkamen gelap dengan sudut emas */
+        .scroll-panel {
+            background: linear-gradient(155deg, rgba(31, 27, 24, 0.92) 0%, rgba(17, 14, 12, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), inset 0 0 28px rgba(212, 175, 55, 0.06);
+            position: relative;
+        }
+
+        .scroll-panel::before,
+        .scroll-panel::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: #d4af37;
+            border-style: solid;
+            pointer-events: none;
+        }
+        .scroll-panel::before {
+            top: 8px;
+            left: 8px;
+            border-width: 2px 0 0 2px;
+        }
+        .scroll-panel::after {
+            bottom: 8px;
+            right: 8px;
+            border-width: 0 2px 2px 0;
+        }
+
+        /* Teks emas metalik */
+        .gold-gradient {
+            background: linear-gradient(180deg, #fff3c4 0%, #d4af37 50%, #8a6d1c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
+        }
+
+        /* Medali stempel 404 */
+        .seal-medallion {
+            background: radial-gradient(circle at 35% 30%, rgba(168, 34, 34, 0.35), rgba(61, 9, 9, 0.92));
+            border: 2px solid rgba(212, 175, 55, 0.75);
+            box-shadow:
+                0 0 32px rgba(107, 18, 18, 0.65),
+                inset 0 0 18px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Garis ornamen pemisah */
+        .wuxia-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+        .wuxia-divider::before,
+        .wuxia-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 140px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* Animasi kabut gunung */
+        @keyframes mistDrift {
+            0% { transform: translateX(-4%); opacity: 0.35; }
+            50% { transform: translateX(4%); opacity: 0.65; }
+            100% { transform: translateX(-4%); opacity: 0.35; }
+        }
+        .mist-layer {
+            animation: mistDrift 18s ease-in-out infinite;
+        }
+        .mist-layer-slow {
+            animation: mistDrift 28s ease-in-out infinite reverse;
+        }
+
+        /* Animasi api membara untuk tombol Tempat Terlarang */
+        @keyframes fireFlicker {
+            0%, 100% {
+                box-shadow: 0 0 12px #ff4500, 0 0 24px #ff8c00, 0 -4px 18px rgba(255, 69, 0, 0.7), inset 0 0 10px rgba(255, 140, 0, 0.5);
+                border-color: #ff8c00;
+            }
+            50% {
+                box-shadow: 0 0 20px #ff4500, 0 0 36px #ffa500, 0 -9px 26px rgba(255, 165, 0, 0.9), inset 0 0 15px rgba(255, 215, 0, 0.55);
+                border-color: #ffd700;
+            }
+        }
+
+        @keyframes emberRise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-28px) translateX(var(--drift, 6px)) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        .forbidden-fire-btn {
+            position: relative;
+            background: linear-gradient(180deg, #5c0c0c 0%, #2b0303 100%);
+            animation: fireFlicker 1.4s infinite ease-in-out;
+            overflow: visible;
+        }
+        .forbidden-fire-btn:hover {
+            background: linear-gradient(180deg, #8a1111 0%, #450606 100%);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .ember-spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff3a1 0%, #ff6a00 60%, transparent 100%);
+            pointer-events: none;
+            animation: emberRise 1.2s infinite ease-out;
+        }
+        .ember-spark.e1 { bottom: 60%; left: 14%; --drift: -7px; animation-delay: 0s; }
+        .ember-spark.e2 { bottom: 70%; left: 42%; --drift: 5px; animation-delay: 0.35s; width: 4px; height: 4px; }
+        .ember-spark.e3 { bottom: 65%; left: 72%; --drift: -6px; animation-delay: 0.7s; width: 6px; height: 6px; }
+        .ember-spark.e4 { bottom: 58%; left: 88%; --drift: 8px; animation-delay: 0.95s; }
+    </style>
+</head>
+<body class="font-body min-h-screen flex flex-col justify-between relative selection:bg-crimson selection:text-gold-light">
+
+    <!-- Canvas Partikel Bara Api & Tinta Emas -->
+    <canvas id="ember-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Header Ringkas -->
+    <header class="relative z-20 pt-6 px-4 sm:px-6 max-w-5xl w-full mx-auto flex items-center justify-between">
+        <a href="./index.html" class="inline-flex items-center gap-3 group">
+            <span class="w-9 h-9 rounded-sm border border-gold/60 bg-crimson-dark/80 flex items-center justify-center text-gold font-calligraphy text-xl group-hover:scale-105 transition">
+                薯
+            </span>
+            <span class="font-heading text-gold font-bold tracking-widest text-xs sm:text-sm uppercase">
+                Potato Gaming Sect
+            </span>
+        </a>
+        <span class="font-calligraphy text-gold/75 text-xl sm:text-2xl tracking-widest">迷雾断路</span>
+    </header>
+
+    <!-- Konten Utama 404 -->
+    <main class="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+        <section class="scroll-panel w-full max-w-2xl rounded-sm px-6 sm:px-12 py-10 sm:py-14 text-center">
+            <!-- Medali Stempel 404 -->
+            <div class="seal-medallion w-28 h-28 sm:w-32 sm:h-32 rounded-full mx-auto mb-6 flex flex-col items-center justify-center">
+                <span class="font-calligraphy text-gold-light text-3xl sm:text-4xl leading-none tracking-widest">四〇四</span>
+                <span class="font-heading text-[10px] sm:text-xs tracking-[0.25em] text-gold/90 uppercase mt-1.5">Stempel</span>
+            </div>
+
+            <!-- Kode & Judul -->
+            <p class="font-heading text-xs sm:text-sm tracking-[0.3em] text-gold/80 uppercase mb-2">
+                404 · Jalur Terputus
+            </p>
+            <h1 class="font-display font-black text-3xl sm:text-5xl gold-gradient tracking-wide mb-4">
+                Halaman Hilang di Kabut
+            </h1>
+
+            <div class="wuxia-divider my-5">
+                <span class="text-gold text-sm">❖</span>
+            </div>
+
+            <!-- Narasi Wuxia -->
+            <p class="text-parchment/85 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-9 italic">
+                "Jejak persilatan atau gulungan yang engkau cari telah tertelan kabut tebal pegunungan dan terputus dari peta sekte. Barangkali jalurnya telah dipindahkan, atau <span class="text-gold not-italic font-semibold">lag</span> menelan alamatnya."
+            </p>
+
+            <!-- Tombol Navigasi -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="./index.html"
+                   class="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-b from-crimson to-crimson-dark hover:from-red-800 hover:to-crimson text-gold-light font-heading font-bold tracking-widest uppercase border border-gold/70 rounded-sm shadow-[0_6px_22px_rgba(107,18,18,0.65)] transition transform hover:-translate-y-0.5">
+                    Kembali ke Sekte
+                </a>
+
+                <a href="./tempat-terlarang.html"
+                   class="forbidden-fire-btn w-full sm:w-auto px-7 py-3.5 rounded-sm text-amber-100 border border-orange-500 font-heading font-bold tracking-widest uppercase transition flex items-center justify-center gap-2">
+                    <span class="ember-spark e1"></span>
+                    <span class="ember-spark e2"></span>
+                    <span class="ember-spark e3"></span>
+                    <span class="ember-spark e4"></span>
+                    <span>🔥</span>
+                    <span>Tempat Terlarang</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Siluet Pegunungan & Kabut -->
+    <div class="fixed bottom-0 left-0 w-full pointer-events-none z-10" aria-hidden="true">
+        <div class="mist-layer-slow absolute bottom-14 -left-10 w-[120%] h-32 bg-gradient-to-t from-parchment/10 via-parchment/5 to-transparent blur-2xl"></div>
+        <svg viewBox="0 0 1440 280" class="w-full h-auto opacity-45 fill-ink-light" preserveAspectRatio="none">
+            <path d="M0,200L90,175C180,150,360,100,540,120C720,140,900,210,1080,190C1260,170,1350,115,1440,90L1440,280L0,280Z"></path>
+        </svg>
+        <div class="mist-layer absolute bottom-4 -left-10 w-[120%] h-24 bg-gradient-to-t from-crimson-dark/35 via-parchment/10 to-transparent blur-xl"></div>
+        <svg viewBox="0 0 1440 200" class="w-full h-auto -mt-24 sm:-mt-32 fill-ink" preserveAspectRatio="none">
+            <path d="M0,130L120,105C240,80,480,55,720,95C960,135,1200,75,1320,55L1440,35L1440,200L0,200Z"></path>
+        </svg>
+    </div>
+
+    <!-- Footer Ringkas -->
+    <footer class="relative z-20 py-5 px-4 text-center text-xs font-heading tracking-widest text-parchment/55 uppercase">
+        Potato Gaming Sect · Arsip Terputus
+    </footer>
+
+    <script>
+        // Animasi partikel bara api & emas melayang dengan error handling aman
+        (function () {
+            try {
+                const canvas = document.getElementById('ember-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                let embers = [];
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+
+                class Ember {
+                    constructor() {
+                        this.reset(true);
+                    }
+                    reset(initial = false) {
+                        this.x = Math.random() * canvas.width;
+                        this.y = initial ? Math.random() * canvas.height : canvas.height + Math.random() * 80;
+                        this.size = Math.random() * 2.4 + 0.8;
+                        this.speedY = Math.random() * 0.75 + 0.25;
+                        this.speedX = (Math.random() - 0.5) * 0.45;
+                        this.opacity = Math.random() * 0.65 + 0.2;
+                        this.color = Math.random() > 0.35 ? '212, 175, 55' : '220, 75, 35';
+                    }
+                    update() {
+                        this.y -= this.speedY;
+                        this.x += this.speedX + Math.sin(this.y * 0.012) * 0.25;
+                        if (this.y < -12) this.reset(false);
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                        ctx.fill();
+                    }
+                }
+
+                function initEmbers() {
+                    resizeCanvas();
+                    const count = Math.min(Math.floor(window.innerWidth / 24), 52);
+                    embers = Array.from({ length: count }, () => new Ember());
+                }
+
+                function loop() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (const ember of embers) {
+                        ember.update();
+                        ember.draw();
+                    }
+                    requestAnimationFrame(loop);
+                }
+
+                window.addEventListener('resize', initEmbers);
+                window.addEventListener('load', () => {
+                    initEmbers();
+                    loop();
+                });
+            } catch (err) {
+                console.error('Gagal memuat animasi partikel 404:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
