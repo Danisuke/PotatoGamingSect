@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempat Terlarang | Gulungan Rahasia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        heading: ['Cinzel', 'serif'],
+                        calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+                        body: ['"Noto Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #080706;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(120, 20, 10, 0.22) 0%, rgba(8, 7, 6, 0.96) 70%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Animasi Gulungan Membuka */
+        @keyframes unrollScroll {
+            0% {
+                transform: scaleY(0.15);
+                opacity: 0;
+            }
+            100% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .scroll-container {
+            animation: unrollScroll 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform-origin: center;
+        }
+
+        /* Batang Kayu & Emas di Ujung Gulungan */
+        .scroll-rod {
+            height: 28px;
+            background: linear-gradient(180deg, #5c3a21 0%, #2e1a0d 55%, #1a0d05 100%);
+            border-top: 2px solid #8a5a36;
+            border-bottom: 2px solid #0d0602;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        /* Tutup Emas di Kiri & Kanan Batang Gulungan */
+        .scroll-rod::before,
+        .scroll-rod::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            width: 24px;
+            height: 36px;
+            background: linear-gradient(180deg, #fff3c4 0%, #d4af37 45%, #7a5f14 100%);
+            border: 1px solid #4a390a;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
+        .scroll-rod::before { left: -12px; }
+        .scroll-rod::after { right: -12px; }
+
+        /* Tekstur Kertas Perkamen Tua */
+        .parchment-body {
+            background: 
+                radial-gradient(circle at 50% 50%, #f0e3c6 0%, #d9c296 65%, #b59663 100%);
+            box-shadow: 
+                inset 0 25px 35px -15px rgba(46, 26, 13, 0.65),
+                inset 0 -25px 35px -15px rgba(46, 26, 13, 0.65),
+                0 20px 50px rgba(0, 0, 0, 0.95);
+            border-left: 3px solid #9e7e4b;
+            border-right: 3px solid #9e7e4b;
+            position: relative;
+        }
+
+        /* Tombol Download Gaya Stempel / Segel Wuxia */
+        .download-seal-btn {
+            background: linear-gradient(180deg, #8f1717 0%, #520909 100%);
+            border: 2px solid #d4af37;
+            color: #fff3c4;
+            box-shadow: 
+                0 10px 25px rgba(82, 9, 9, 0.55),
+                inset 0 0 12px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+        }
+        .download-seal-btn:hover {
+            background: linear-gradient(180deg, #b31d1d 0%, #6e0c0c 100%);
+            box-shadow: 
+                0 0 28px rgba(212, 175, 55, 0.55),
+                0 12px 30px rgba(143, 23, 23, 0.8),
+                inset 0 0 16px rgba(255, 243, 196, 0.45);
+            transform: translateY(-2px) scale(1.03);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-8 relative font-body text-stone-900">
+
+    <!-- Tombol Kembali ke Sekte (Sudut Kiri Atas) -->
+    <a href="index.html" class="fixed top-5 left-5 z-30 flex items-center gap-2 px-4 py-2 bg-stone-950/80 hover:bg-stone-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 rounded-sm text-xs sm:text-sm font-heading tracking-wider uppercase transition backdrop-blur-sm shadow-lg">
+        <span>←</span>
+        <span>Kembali ke Sekte</span>
+    </a>
+
+    <!-- Canvas Partikel Bara Api Halus -->
+    <canvas id="ember-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
+
+    <!-- GULUNGAN JURUS KUNO -->
+    <main class="relative z-10 w-full max-w-xl scroll-container">
+        <!-- Batang Atas Gulungan -->
+        <div class="scroll-rod rounded-full mx-2 sm:mx-0"></div>
+
+        <!-- Isi Perkamen Gulungan -->
+        <div class="parchment-body mx-5 sm:mx-4 py-20 sm:py-28 px-6 sm:px-10 text-center">
+            <!-- Tombol Download Tunggal Sesuai Permintaan -->
+            <a href="https://www.mediafire.com/file/7f4efwvv64rms64/basara4-windows.rar/file"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="download-seal-btn inline-flex items-center justify-center gap-3 px-7 sm:px-10 py-4 sm:py-5 rounded-sm font-heading font-bold text-base sm:text-xl tracking-wider uppercase">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+                </svg>
+                <span>Download Basara 4 Native PC</span>
+            </a>
+        </div>
+
+        <!-- Batang Bawah Gulungan -->
+        <div class="scroll-rod rounded-full mx-2 sm:mx-0"></div>
+    </main>
+
+    <!-- Script Partikel Bara Api Mistis -->
+    <script>
+        const canvas = document.getElementById('ember-canvas');
+        const ctx = canvas.getContext('2d');
+        let embers = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Ember {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 60;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedY = Math.random() * 0.9 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.7 + 0.25;
+                this.color = Math.random() > 0.4 ? '255, 110, 20' : '212, 175, 55';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.015) * 0.3;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            embers = [];
+            for (let i = 0; i < 45; i++) {
+                const e = new Ember();
+                e.y = Math.random() * canvas.height;
+                embers.push(e);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            embers.forEach(e => {
+                e.update();
+                e.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        window.onload = function () {
+            init();
+            animate();
+        };
+    </script>
+</body>
+</html>

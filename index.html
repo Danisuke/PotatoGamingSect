@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato Gaming Sect | Sekte Silat Spesifikasi Kentang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Ma Shan Zheng (kaligrafi), & Noto Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#0d0c0b',
+                        'ink-light': '#1c1a17',
+                        crimson: '#6b1212',
+                        'crimson-dark': '#3d0909',
+                        gold: '#d4af37',
+                        'gold-light': '#f3e5ab',
+                        parchment: '#e6dcc8',
+                        'parchment-dark': '#c9b896',
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        heading: ['Cinzel', 'serif'],
+                        calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+                        body: ['"Noto Serif"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tekstur Latar Belakang Perkamen Gelap & Tinta */
+        body {
+            background-color: #0d0c0b;
+            color: #e6dcc8;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(107, 18, 18, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            overflow-x: hidden;
+        }
+
+        /* Tekstur Kertas Perkamen untuk Kartu/Scroll */
+        .scroll-card {
+            background: linear-gradient(145deg, #1f1b18 0%, #14110f 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            position: relative;
+        }
+
+        .scroll-card::before, .scroll-card::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #d4af37;
+            border-style: solid;
+            transition: all 0.3s ease;
+        }
+        .scroll-card::before {
+            top: 6px; left: 6px;
+            border-width: 2px 0 0 2px;
+        }
+        .scroll-card::after {
+            bottom: 6px; right: 6px;
+            border-width: 0 2px 2px 0;
+        }
+        .scroll-card:hover::before, .scroll-card:hover::after {
+            width: 26px;
+            height: 26px;
+            border-color: #f3e5ab;
+        }
+
+        /* Stempel Merah Khas Tiongkok */
+        .chinese-seal {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            border: 2px solid #9e1b1b;
+            color: #c92a2a;
+            background: rgba(107, 18, 18, 0.15);
+            box-shadow: inset 0 0 8px rgba(158, 27, 27, 0.4);
+            letter-spacing: 2px;
+        }
+
+        /* Animasi Kabut Pegunungan */
+        @keyframes mistFlow {
+            0% { transform: translateX(-5%); opacity: 0.35; }
+            50% { transform: translateX(5%); opacity: 0.65; }
+            100% { transform: translateX(-5%); opacity: 0.35; }
+        }
+        .mist-layer {
+            animation: mistFlow 18s ease-in-out infinite;
+        }
+        .mist-layer-slow {
+            animation: mistFlow 28s ease-in-out infinite reverse;
+        }
+
+        /* Efek Teks Emas Berkilau */
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #fff3c4 0%, #d4af37 45%, #8a6d1c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+        }
+
+        /* Garis Pembatas Ornamen */
+        .wuxia-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .wuxia-divider::before, .wuxia-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 180px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        /* Modal Animasi */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.92) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animasi Api Membara untuk Tombol Tempat Terlarang */
+        @keyframes fireFlicker {
+            0%, 100% {
+                box-shadow: 0 0 12px #ff4500, 0 0 24px #ff8c00, 0 -4px 18px rgba(255, 69, 0, 0.7), inset 0 0 10px rgba(255, 140, 0, 0.5);
+                border-color: #ff8c00;
+            }
+            25% {
+                box-shadow: 0 0 18px #ff2200, 0 0 32px #ff6a00, 0 -8px 22px rgba(255, 106, 0, 0.85), inset 0 0 14px rgba(255, 69, 0, 0.6);
+                border-color: #ffd700;
+            }
+            50% {
+                box-shadow: 0 0 10px #cc2200, 0 0 20px #ff4500, 0 -3px 14px rgba(255, 34, 0, 0.6), inset 0 0 8px rgba(255, 140, 0, 0.4);
+                border-color: #ff4500;
+            }
+            75% {
+                box-shadow: 0 0 20px #ff4500, 0 0 36px #ffa500, 0 -10px 26px rgba(255, 165, 0, 0.9), inset 0 0 16px rgba(255, 215, 0, 0.5);
+                border-color: #ffae00;
+            }
+        }
+
+        @keyframes emberRise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-28px) translateX(var(--drift, 6px)) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        .forbidden-fire-btn {
+            position: relative;
+            background: linear-gradient(180deg, #5c0c0c 0%, #2b0303 100%);
+            animation: fireFlicker 1.4s infinite ease-in-out;
+            overflow: visible;
+        }
+
+        .forbidden-fire-btn:hover {
+            background: linear-gradient(180deg, #8a1111 0%, #450606 100%);
+            transform: translateY(-1px) scale(1.03);
+        }
+
+        .ember-spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff3a1 0%, #ff6a00 60%, transparent 100%);
+            pointer-events: none;
+            animation: emberRise 1.2s infinite ease-out;
+        }
+        .ember-spark.e1 { bottom: 60%; left: 15%; --drift: -8px; animation-delay: 0s; }
+        .ember-spark.e2 { bottom: 70%; left: 40%; --drift: 5px; animation-delay: 0.3s; width: 4px; height: 4px; }
+        .ember-spark.e3 { bottom: 65%; left: 68%; --drift: -5px; animation-delay: 0.6s; width: 6px; height: 6px; }
+        .ember-spark.e4 { bottom: 55%; left: 85%; --drift: 9px; animation-delay: 0.9s; }
+        .ember-spark.e5 { bottom: 75%; left: 28%; --drift: 4px; animation-delay: 0.45s; width: 3px; height: 3px; }
+        .ember-spark.e6 { bottom: 70%; left: 55%; --drift: -6px; animation-delay: 0.75s; width: 4px; height: 4px; }
+
+        /* Scrollbar Kustom */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0c0b; }
+        ::-webkit-scrollbar-thumb { background: #4a3c1b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-crimson selection:text-gold-light">
+
+    <!-- Canvas Partikel Bara Api / Tinta Melayang -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
+
+    <!-- Navigasi Utama -->
+    <nav class="fixed top-0 w-full z-40 bg-ink/85 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded border border-gold/60 bg-crimson-dark/80 flex items-center justify-center text-gold font-calligraphy text-xl shadow-md group-hover:scale-105 transition">
+                    薯
+                </div>
+                <span class="font-heading text-gold font-bold tracking-widest text-sm sm:text-base uppercase">
+                    Potato Gaming Sect
+                </span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-6 text-sm tracking-wider font-heading text-parchment/80">
+                <a href="#filosofi" class="hover:text-gold transition">Filosofi</a>
+                <a href="#jurus" class="hover:text-gold transition">Jurus Rahasia</a>
+                <a href="#tingkatan" class="hover:text-gold transition">Tingkatan</a>
+                <a href="#daftar" class="px-5 py-2 rounded-sm bg-crimson hover:bg-red-800 text-gold-light border border-gold/50 transition shadow-lg">
+                    Masuk Sekte
+                </a>
+                <!-- Tombol Tempat Terlarang dengan Animasi Api -->
+                <a href="tempat-terlarang.html" class="forbidden-fire-btn px-5 py-2 rounded-sm text-amber-100 border border-orange-500 transition flex items-center gap-1.5">
+                    <span class="ember-spark e1"></span>
+                    <span class="ember-spark e2"></span>
+                    <span class="ember-spark e3"></span>
+                    <span class="ember-spark e4"></span>
+                    <span class="ember-spark e5"></span>
+                    <span class="ember-spark e6"></span>
+                    <span>🔥</span>
+                    <span class="font-bold tracking-widest">Tempat Terlarang</span>
+                </a>
+            </div>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-gold border border-gold/40 rounded" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ink-light border-b border-gold/30 px-4 py-4 space-y-3 text-center font-heading">
+            <a href="#filosofi" class="block py-2 text-parchment hover:text-gold border-b border-gold/10">Filosofi Sekte</a>
+            <a href="#jurus" class="block py-2 text-parchment hover:text-gold border-b border-gold/10">Jurus Rahasia</a>
+            <a href="#tingkatan" class="block py-2 text-parchment hover:text-gold border-b border-gold/10">Tingkatan Murid</a>
+            <a href="#daftar" class="block py-2 mt-2 bg-crimson text-gold-light border border-gold/50 rounded">Masuk Sekte</a>
+            <a href="tempat-terlarang.html" class="forbidden-fire-btn block py-2.5 mt-3 text-amber-100 border border-orange-500 rounded font-bold tracking-widest">
+                <span class="ember-spark e1"></span>
+                <span class="ember-spark e2"></span>
+                <span class="ember-spark e3"></span>
+                🔥 Tempat Terlarang
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="beranda" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Latar Belakang Bulan Merah / Emas -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-gradient-to-b from-crimson/50 via-crimson-dark/30 to-transparent blur-xl pointer-events-none"></div>
+        <div class="absolute top-24 right-1/4 w-32 h-32 rounded-full bg-gold/10 border border-gold/20 blur-sm hidden sm:block"></div>
+
+        <!-- Siluet Pegunungan & Kabut Bergerak (SVG) -->
+        <div class="absolute bottom-0 left-0 w-full pointer-events-none z-10">
+            <!-- Kabut Belakang -->
+            <div class="mist-layer-slow absolute bottom-16 -left-10 w-[120%] h-40 bg-gradient-to-t from-parchment/10 via-parchment/5 to-transparent blur-2xl"></div>
+            
+            <!-- Gunung Layer 1 (Jauh) -->
+            <svg viewBox="0 0 1440 320" class="w-full h-auto opacity-40 fill-ink-light" preserveAspectRatio="none">
+                <path d="M0,224L60,202.7C120,181,240,139,360,149.3C480,160,600,224,720,213.3C840,203,960,117,1080,101.3C1200,85,1320,139,1380,165.3L1440,192L1440,320L0,320Z"></path>
+            </svg>
+
+            <!-- Kabut Tengah -->
+            <div class="mist-layer absolute bottom-6 -left-10 w-[120%] h-32 bg-gradient-to-t from-crimson-dark/40 via-parchment/10 to-transparent blur-xl"></div>
+
+            <!-- Gunung Layer 2 (Dekat) -->
+            <svg viewBox="0 0 1440 240" class="w-full h-auto -mt-24 sm:-mt-40 fill-ink" preserveAspectRatio="none">
+                <path d="M0,160L80,140C160,120,320,80,480,105C640,130,800,200,960,185C1120,170,1280,70,1360,40L1440,20L1440,240L0,240Z"></path>
+            </svg>
+        </div>
+
+        <!-- Konten Utama Hero -->
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto">
+            <!-- Stempel Kaligrafi -->
+            <div class="inline-flex items-center gap-4 mb-6">
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold"></span>
+                <span class="font-calligraphy text-gold text-2xl sm:text-3xl tracking-widest">土豆仙派</span>
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <!-- Judul Utama Megah -->
+            <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wide leading-tight gold-text-gradient mb-6">
+                Potato Gaming Sect
+            </h1>
+
+            <p class="font-body italic text-parchment/90 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                "Meski kartu grafis berteriak menahan panas dan bingkai gambar tersendat laksana kura-kura tua, tekad seorang pendekar tidak pernah patah oleh <span class="text-gold font-semibold">Lag</span>."
+            </p>
+
+            <!-- Tombol Aksi Hero -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#daftar" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-b from-crimson to-crimson-dark hover:from-red-800 hover:to-crimson text-gold-light font-heading font-bold tracking-widest uppercase border border-gold/70 rounded-sm shadow-[0_0_25px_rgba(107,18,18,0.7)] transition transform hover:-translate-y-0.5">
+                    Bergabung ke Sekte
+                </a>
+                <a href="#jurus" class="w-full sm:w-auto px-8 py-4 bg-ink-light/80 hover:bg-ink text-gold font-heading tracking-widest uppercase border border-gold/40 hover:border-gold rounded-sm transition">
+                    Pelajari Jurus Rahasia
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: FILOSOFI & AJARAN SEKTE -->
+    <section id="filosofi" class="relative z-20 py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="font-calligraphy text-crimson text-2xl block mb-1">宗门之道</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-gold tracking-wider uppercase">
+                Filosofi & Ajaran Sekte
+            </h2>
+            <div class="wuxia-divider mt-4">
+                <span class="text-gold text-sm">❖</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+            <!-- Kartu Kutipan Utama -->
+            <div class="md:col-span-5 scroll-card p-8 rounded-sm relative">
+                <div class="chinese-seal absolute top-6 right-6 px-1.5 py-2 text-xs font-calligraphy font-bold">
+                    土豆之魂
+                </div>
+                <h3 class="font-heading text-xl text-gold mb-4 pr-10">Kitab Kentang Suci — Pasal 1</h3>
+                <p class="text-parchment/85 italic leading-relaxed mb-6">
+                    "Pendekar sejati tidak dinilai dari seberapa terang lampu RGB di atas mejanya, melainkan dari seberapa cepat ia menangkis serangan musuh saat layar membeku selama setengah detik."
+                </p>
+                <div class="text-xs font-heading tracking-widest text-gold/70 uppercase border-t border-gold/20 pt-4">
+                    — Mahaguru GTX 750 Ti
+                </div>
+            </div>
+
+            <!-- 3 Pilar Ajaran -->
+            <div class="md:col-span-7 grid sm:grid-cols-1 gap-5">
+                <div class="bg-ink-light/70 border border-gold/20 p-6 rounded-sm flex gap-5 items-start hover:border-gold/50 transition">
+                    <div class="text-3xl text-gold shrink-0 font-calligraphy">忍</div>
+                    <div>
+                        <h4 class="font-heading text-lg text-gold-light mb-1">Kesabaran Tanpa Batas</h4>
+                        <p class="text-sm text-parchment/80 leading-relaxed">Menunggu layar pemuatan (loading screen) yang terasa seperti seribu tahun adalah bentuk meditasi tertinggi untuk melatih kestabilan emosi dan tenaga dalam.</p>
+                    </div>
+                </div>
+                <div class="bg-ink-light/70 border border-gold/20 p-6 rounded-sm flex gap-5 items-start hover:border-gold/50 transition">
+                    <div class="text-3xl text-gold shrink-0 font-calligraphy">简</div>
+                    <div>
+                        <h4 class="font-heading text-lg text-gold-light mb-1">Kesederhanaan Grafis</h4>
+                        <p class="text-sm text-parchment/80 leading-relaxed">Bayangan, pantulan air, dan rerumputan tinggi hanyalah ilusi duniawi yang menghalangi pandangan. Hapus semuanya demi kejernihan sejati.</p>
+                    </div>
+                </div>
+                <div class="bg-ink-light/70 border border-gold/20 p-6 rounded-sm flex gap-5 items-start hover:border-gold/50 transition">
+                    <div class="text-3xl text-gold shrink-0 font-calligraphy">技</div>
+                    <div>
+                        <h4 class="font-heading text-lg text-gold-light mb-1">Keterampilan Mengatasi Keterbatasan</h4>
+                        <p class="text-sm text-parchment/80 leading-relaxed">Jika perangkat kerasmu lemah, maka insting dan gerak tanganmu harus sepuluh kali lebih tajam dari para bangsawan berkartu grafis raksasa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: JURUS RAHASIA / TEKNIK KULTIVASI -->
+    <section id="jurus" class="relative z-20 py-24 bg-gradient-to-b from-transparent via-crimson-dark/20 to-transparent border-y border-gold/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="font-calligraphy text-crimson text-2xl block mb-1">秘传绝学</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-gold tracking-wider uppercase">
+                    Jurus Rahasia & Kultivasi
+                </h2>
+                <div class="wuxia-divider mt-4">
+                    <span class="text-gold text-sm">❖</span>
+                </div>
+                <p class="text-parchment/75 mt-4 max-w-xl mx-auto text-sm sm:text-base">
+                    Gulungan ilmu terlarang yang diwariskan turun-temurun untuk menyelamatkan perangkat kentang dari kehancuran termal.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Jurus 1 -->
+                <div class="scroll-card p-7 rounded-sm flex flex-col justify-between group hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-heading px-2.5 py-1 bg-crimson/60 border border-gold/40 text-gold-light rounded-sm">Tingkat Dasar</span>
+                            <span class="font-calligraphy text-2xl text-gold/60 group-hover:text-gold transition">降画</span>
+                        </div>
+                        <h3 class="font-heading text-xl text-gold font-bold mb-3">Teknik Menurunkan Resolusi 720p</h3>
+                        <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                            Mengerutkan pandangan mata agar dunia terasa lebih kabur, namun aliran FPS mengalir deras bagaikan sungai musim semi. Musuh tampak seperti kotak-kotak pixel yang mudah ditebak.
+                        </p>
+                    </div>
+                    <div class="border-t border-gold/20 pt-4 flex justify-between items-center text-xs font-heading text-gold/80">
+                        <span>Efek: +25 FPS</span>
+                        <span>Resiko: Mata Sipit</span>
+                    </div>
+                </div>
+
+                <!-- Jurus 2 -->
+                <div class="scroll-card p-7 rounded-sm flex flex-col justify-between group hover:-translate-y-1 transition duration-300">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-heading px-2.5 py-1 bg-crimson/60 border border-gold/40 text-gold-light rounded-sm">Tingkat Menengah</span>
+                            <span class="font-calligraphy text-2xl text-gold/60 group-hover:text-gold transition">灭影</span>
+                        </div>
+                        <h3 class="font-heading text-xl text-gold font-bold mb-3">Jurus Mematikan Bayangan</h3>
+                        <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                            Mengubah pengaturan <em>Shadow Quality</em> menjadi "Off" secara mutlak. Tidak ada lagi bayangan yang bersembunyi di sudut layar, menjadikan medan tempur terang benderang dan ringan.
+                        </p>
+                    </div>
+                    <div class="border-t border-gold/20 pt-4 flex justify-between items-center text-xs font-heading text-gold/80">
+                        <span>Efek: +18 FPS</span>
+                        <span>Resiko: Dunia Terasa Datar</span>
+                    </div>
+                </div>
+
+                <!-- Jurus 3 -->
+                <div class="scroll-card p-7 rounded-sm flex flex-col justify-between group hover:-translate-y-1 transition duration-300 border-crimson/80">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-heading px-2.5 py-1 bg-red-900 border border-red-400/60 text-red-100 rounded-sm">Ilmu Terlarang</span>
+                            <span class="font-calligraphy text-2xl text-red-500/80 group-hover:text-red-400 transition">超频</span>
+                        </div>
+                        <h3 class="font-heading text-xl text-gold font-bold mb-3">Ilmu Overclocking Terlarang</h3>
+                        <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                            Memaksa kipas pendingin berputar laksana baling-baling pesawat tempur. Membangkitkan kekuatan tersembunyi prosesor hingga suhu mencapai ambang neraka 95°C.
+                        </p>
+                    </div>
+                    <div class="border-t border-gold/20 pt-4 flex justify-between items-center text-xs font-heading text-red-400">
+                        <span>Efek: Kekuatan Maksimal</span>
+                        <span>Resiko: Bau Hangus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: TINGKATAN MURID -->
+    <section id="tingkatan" class="relative z-20 py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="font-calligraphy text-crimson text-2xl block mb-1">修为境界</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-gold tracking-wider uppercase">
+                Tingkatan Murid Sekte
+            </h2>
+            <div class="wuxia-divider mt-4">
+                <span class="text-gold text-sm">❖</span>
+            </div>
+        </div>
+
+        <!-- Timeline / Tangga Kultivasi -->
+        <div class="space-y-4">
+            <!-- Level 1 -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-ink-light/80 border border-gold/25 p-5 rounded-sm hover:border-gold/60 transition">
+                <div class="w-28 shrink-0 text-center py-2 px-3 bg-ink border border-gold/30 rounded-sm">
+                    <span class="block text-xs text-parchment/60 font-heading uppercase">Ranah 1</span>
+                    <span class="text-gold font-heading font-bold">30 FPS</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-heading text-lg text-gold-light">Murid Luar (Outer Disciple)</h4>
+                    <p class="text-sm text-parchment/75">Baru memasuki dunia persilatan dengan laptop tugas kuliah. Terbiasa melihat gerakan patah-patah namun masih bisa menikmati jalan cerita.</p>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-ink-light/80 border border-gold/35 p-5 rounded-sm hover:border-gold/70 transition sm:ml-6">
+                <div class="w-28 shrink-0 text-center py-2 px-3 bg-ink border border-gold/40 rounded-sm">
+                    <span class="block text-xs text-parchment/60 font-heading uppercase">Ranah 2</span>
+                    <span class="text-gold font-heading font-bold">60 FPS</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-heading text-lg text-gold-light">Murid Dalam (Inner Disciple)</h4>
+                    <p class="text-sm text-parchment/75">Telah menguasai rahasia menutup aplikasi latar belakang dan menghapus file sampah. Aliran gerakan terasa mulus dan stabil.</p>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-ink-light/90 border border-crimson/60 p-5 rounded-sm hover:border-gold transition sm:ml-12">
+                <div class="w-28 shrink-0 text-center py-2 px-3 bg-crimson-dark border border-gold/50 rounded-sm">
+                    <span class="block text-xs text-gold-light/70 font-heading uppercase">Ranah 3</span>
+                    <span class="text-gold-light font-heading font-bold">144 FPS</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-heading text-lg text-gold">Pendekar Inti (Core Disciple)</h4>
+                    <p class="text-sm text-parchment/80">Mata telah berevolusi mampu melihat pergerakan musuh di balik asap tipis. Layar terasa selembut sutra dari surga.</p>
+                </div>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-gradient-to-r from-crimson-dark/80 via-ink-light to-ink border border-gold p-6 rounded-sm shadow-[0_0_20px_rgba(212,175,55,0.15)] sm:ml-16">
+                <div class="w-28 shrink-0 text-center py-2 px-3 bg-gold/10 border border-gold rounded-sm">
+                    <span class="block text-xs text-gold-light font-heading uppercase">Puncak</span>
+                    <span class="text-gold font-heading font-bold text-lg">240 FPS</span>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-heading text-xl text-gold font-bold">Tetua Agung (Grand Elder)</h4>
+                    <p class="text-sm text-parchment/90">Telah mencapai pencerahan sejati. Entah menggunakan rakitan dewa atau berhasil mengoptimalkan komputer kantor menjadi senjata mematikan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PENDAFTARAN BERGABUNG KE SEKTE -->
+    <section id="daftar" class="relative z-20 py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+        <div class="scroll-card p-8 sm:p-12 rounded-sm text-center">
+            <span class="font-calligraphy text-crimson text-3xl block mb-2">拜师仪式</span>
+            <h2 class="font-heading text-2xl sm:text-4xl font-bold text-gold tracking-wider uppercase mb-4">
+                Pendaftaran Murid Baru
+            </h2>
+            <p class="text-parchment/80 text-sm sm:text-base mb-8 max-w-lg mx-auto">
+                Tuliskan nama pendekarmu dan spesifikasi pusaka (perangkat) yang kamu bawa untuk bersumpah setia di bawah panji <strong>Potato Gaming Sect</strong>.
+            </p>
+
+            <form id="join-form" class="space-y-5 text-left max-w-md mx-auto">
+                <div>
+                    <label for="nama-pendekar" class="block text-xs font-heading uppercase tracking-widest text-gold mb-2">
+                        Nama Pendekar (Nickname)
+                    </label>
+                    <input type="text" id="nama-pendekar" required placeholder="Contoh: Pedang_Kentang_99"
+                        class="w-full px-4 py-3 bg-ink border border-gold/40 focus:border-gold rounded-sm text-parchment placeholder-parchment/40 focus:outline-none focus:ring-1 focus:ring-gold transition">
+                </div>
+
+                <div>
+                    <label for="senjata-spesifikasi" class="block text-xs font-heading uppercase tracking-widest text-gold mb-2">
+                        Pusaka / Spesifikasi Perangkat
+                    </label>
+                    <select id="senjata-spesifikasi"
+                        class="w-full px-4 py-3 bg-ink border border-gold/40 focus:border-gold rounded-sm text-parchment focus:outline-none focus:ring-1 focus:ring-gold transition">
+                        <option value="Laptop Kentang Fan Berisik">Laptop Kentang (Kipas Berisik)</option>
+                        <option value="PC Rakitan Hemat Daya">PC Rakitan Hemat Daya</option>
+                        <option value="Kartu Grafis Terintegrasi">Kartu Grafis Terintegrasi (Intel HD / Vega)</option>
+                        <option value="Ponsel Panas Memori Penuh">Ponsel Panas (Memori Hampir Penuh)</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="w-full mt-4 py-4 bg-gradient-to-b from-crimson to-crimson-dark hover:from-red-800 hover:to-crimson text-gold-light font-heading font-bold tracking-widest uppercase border border-gold rounded-sm shadow-[0_5px_20px_rgba(107,18,18,0.6)] transition transform hover:-translate-y-0.5 cursor-pointer">
+                    Bersumpah & Bergabung ke Sekte
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative z-20 border-t border-gold/20 bg-ink py-10 text-center px-4">
+        <div class="font-calligraphy text-gold text-3xl mb-2">土豆仙派</div>
+        <p class="font-heading text-xs tracking-widest text-parchment/60 uppercase">
+            &copy; 2026 Potato Gaming Sect. Semua Bingkai Gambar Dilindungi Oleh Tekad Pendekar.
+        </p>
+    </footer>
+
+    <!-- MODAL PENYAMBUTAN ALA PENDEKAR -->
+    <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/85 backdrop-blur-sm">
+        <div class="modal-animate scroll-card max-w-lg w-full p-8 rounded-sm text-center relative border-2 border-gold/80">
+            <!-- Stempel -->
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full border-2 border-crimson bg-crimson/20 flex items-center justify-center font-calligraphy text-3xl text-red-500 shadow-lg">
+                准
+            </div>
+            <h3 class="font-heading text-2xl font-bold text-gold tracking-wider uppercase mb-3">
+                Titah Penerimaan Murid
+            </h3>
+            <div class="wuxia-divider my-4">
+                <span class="text-gold text-xs">❖</span>
+            </div>
+            <p id="welcome-message" class="text-parchment/90 leading-relaxed mb-8 text-sm sm:text-base italic">
+                <!-- Pesan diisi otomatis melalui JavaScript -->
+            </p>
+            <button id="close-modal-btn"
+                class="px-8 py-3 bg-crimson hover:bg-red-800 text-gold-light font-heading text-sm font-bold tracking-widest uppercase border border-gold/60 rounded-sm transition cursor-pointer">
+                Terima Kasih, Tetua!
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif & Partikel -->
+    <script>
+        // 1. Navigasi Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Tutup menu mobile saat link diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Formulir Pendaftaran & Modal Penyambutan
+        const joinForm = document.getElementById('join-form');
+        const welcomeModal = document.getElementById('welcome-modal');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        joinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('nama-pendekar').value.trim() || 'Pendekar Tanpa Nama';
+            const pusaka = document.getElementById('senjata-spesifikasi').value;
+
+            welcomeMessage.innerHTML = `
+                "Selamat datang, pendekar <strong class='text-gold not-italic'>${escapeHtml(nama)}</strong>! 
+                Dengan membawa pusaka <strong class='text-gold-light not-italic'>${escapeHtml(pusaka)}</strong>, 
+                mulai hari ini engkau resmi menjadi <strong>Murid Luar Potato Gaming Sect</strong>. 
+                Jangan lupa bersihkan debu kipasmu, matikan bayangan di pengaturan, dan pertahankan kehormatan sekte di medan pertempuran!"
+            `;
+
+            welcomeModal.classList.remove('hidden');
+            welcomeModal.classList.add('flex');
+            joinForm.reset();
+        });
+
+        function closeModal() {
+            welcomeModal.classList.add('hidden');
+            welcomeModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        welcomeModal.addEventListener('click', (e) => {
+            if (e.target === welcomeModal) closeModal();
+        });
+
+        // Helper keamanan teks HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 3. Animasi Partikel Bara Api / Tinta Emas Melayang
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedY = Math.random() * 0.7 + 0.2;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                // Warna acak antara emas & bara merah
+                this.color = Math.random() > 0.35 ? '212, 175, 55' : '180, 45, 45';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.2;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 25), 55);
+            for (let i = 0; i < count; i++) {
+                const p = new Particle();
+                p.y = Math.random() * canvas.height;
+                particles.push(p);
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        window.onload = function() {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
